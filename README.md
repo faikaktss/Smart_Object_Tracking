@@ -1,170 +1,296 @@
 # Smart Object Tracking
 
-Profesyonel ve esnek bir nesne takip uygulaması. Bu proje, OpenCV kullanarak çeşitli yerleşik ve gelişmiş takip algoritmaları aracılığıyla gerçek zamanlı nesne takibi gerçekleştirir. Kullanıcı ilk karede hedef bölgeyi (ROI) manuel olarak seçer veya otomatik tespit modlarından birini kullanır; seçilen hedef, video boyunca takip edilir. Proje eğitim, prototip oluşturma ve küçük-orta ölçekli uygulamalar için uygundur.
+Akıllı nesne takip sistemi — Hem manuel hem de otomatik nesne seçimi yapabilen, çoklu algoritma destekli, performans kaydı alabilen gelişmiş bir takip projesi.  OpenCV ile gerçek zamanlı çalışır.
 
-- Dil: Python
-- Uyumluluk: Python 3.8+
-- Desteklenen tracker'lar: KCF, MIL, BOOSTING, TLD, MEDIANFLOW, CSRT, MOSSE (OpenCV sürümünüze bağlı olarak fark edilebilir)
+## 🧠 Neden "Smart"?
 
----
+Bu sadece basit bir takip projesi değil.  Akıllı özellikleriyle öne çıkıyor:
 
-İçindekiler
-- [Özeti](#özeti)
-- [Özellikler](#özellikler)
-- [Hızlı Başlangıç](#hızlı-başlangıç)
-  - [Gereksinimler](#gereksinimler)
-  - [Kurulum](#kurulum)
-  - [Çalıştırma Örnekleri](#çalıştırma-örnekleri)
-- [Kullanım ve Argümanlar](#kullanım-ve-argümanlar)
-- [Nasıl Çalışır?](#nasıl-çalışır)
-- [Performans İpuçları](#performans-ipuçları)
-- [Hata Ayıklama & Yaygın Sorunlar](#hata-ayıklama--yaygın-sorunlar)
-- [Kod Yapısı ve Mimari](#kod-yapısı-ve-mimari)
-- [Katkıda Bulunma](#katkıda-bulunma)
-- [Lisans](#lisans)
-- [İletişim](#iletişim)
-- [Teşekkürler / Acknowledgements](#teşekkürler--acknowledgements)
+- 🖱️ **Esnek Seçim**: Fareyle manuel seçim veya otomatik algılama
+- 📊 **Performans Kaydı**: Takip başarısını ölçüp kayıt altına alın
+- 🎯 **Çoklu Algoritma**:  Farklı senaryolar için farklı algoritmalar
+- 💾 **Sonuç Kaydetme**: Video çıktısı ve istatistikler
+- ⚡ **Optimize Edilmiş**: Gerçek zamanlı performans için ayarlanmış
 
----
+## ✨ Özellikler
 
-## Özeti
-Smart Object Tracking; farklı takip algoritmalarını kolayca denemenize, video dosyalarını veya canlı kamerayı kullanarak takip denemeleri yapmanıza, sonuçları kaydetmenize ve takip performansını değerlendirmek için FPS/başarı metrikleri görüntülemenize olanak tanır. Hem eğitim amaçlı hem de prototipleme aşamasında hızlı sonuç almak için tasarlanmıştır.
+### Temel Özellikler
+- ✅ Gerçek zamanlı nesne takibi
+- ✅ Video dosyası ve webcam desteği
+- ✅ 5 farklı takip algoritması (KCF, MIL, BOOSTING, TLD, MEDIANFLOW)
+- ✅ Fare ile kolay ROI (Region of Interest) seçimi
+- ✅ Otomatik nesne algılama modu
 
-## Özellikler
-- Birden çok OpenCV tracker desteği (KCF, MIL, BOOSTING, TLD, MEDIANFLOW, CSRT, MOSSE)
-- Webcam (canlı) ve video dosyası ile çalışma
-- Manuel ROI seçimi (fare ile kare üzerinde seçim) ve otomatik tespit (opsiyonel, proje eklemelerine bağlı)
-- Sonuçları ekranda gösterme ve isteğe bağlı video dosyası olarak kaydetme
-- Basit komut satırı arayüzü ile tracker seçimi ve ayarları
-- FPS ve takip durumu göstergesi
-- İyileştirilebilir modüler mimari: yeni tracker veya ön-işleme adımları eklenebilir
+### Gelişmiş Özellikler
+- 📹 **Video Kayıt**: Takip sonuçlarını videoya kaydedin
+- 📈 **FPS Göstergesi**: Anlık performans bilgisi
+- 🎨 **Görsel Geri Bildirim**: Renkli sınırlayıcı kutular
+- 📝 **Log Sistemi**: Detaylı performans logları
+- ⏱️ **Süre Hesaplama**: Takip ne kadar sürdü? 
 
-## Hızlı Başlangıç
+## 🔧 Kurulum
 
 ### Gereksinimler
-- Python 3.8 veya daha yeni
-- OpenCV (tercihen contrib sürümü) — bazı tracker'lar için gereklidir (örn. CSRT, SIFT tabanlı modüller)
-- NumPy
-- (Opsiyonel) imutils (video işleme yardımcıları)
 
-Örnek:
 ```bash
-python --version
-# Python 3.8 veya üzeri olmalı
+pip install opencv-python
+pip install opencv-contrib-python
+pip install numpy
 ```
 
-### Kurulum
-1. Depoyu klonlayın:
+İsteğe bağlı (gelişmiş özellikler için):
+```bash
+pip install pandas  # İstatistik kayıtları için
+pip install matplotlib  # Grafik çizimi için
+```
+
+### Projeyi İndirin
+
 ```bash
 git clone https://github.com/faikaktss/Smart_Object_Tracking.git
 cd Smart_Object_Tracking
 ```
 
-2. Sanal ortam oluşturun (önerilir):
+## 🚀 Hızlı Başlangıç
+
+### Temel Kullanım
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # macOS / Linux
-.venv\Scripts\activate         # Windows
+python smart_tracking.py
 ```
 
-3. Bağımlılıkları kurun:
-- Eğer repository içinde `requirements.txt` varsa:
+### Video Dosyası ile Kullanım
+
 ```bash
-pip install -r requirements.txt
-```
-- Aksi halde temel paketleri elle kurun:
-```bash
-pip install opencv-contrib-python numpy
-# opsiyonel:
-pip install imutils
+python smart_tracking.py --video your_video.mp4
 ```
 
-> Not: `opencv-contrib-python` paketini kullanmak, CSRT gibi daha yeni tracker'lara erişim sağlar. Normal `opencv-python` bazı durumlarda yeterli olabilir ama önerilmez.
+### Özel Algoritma ile Başlatma
 
-### Çalıştırma Örnekleri
-Aşağıdaki örnek komutlar genel kullanım içindir. Projedeki ana script adı farklıysa (`smart_track.py`, `track.py`, `main.py` vs.) ona göre değiştirin.
-
-- Webcam (varsayılan kaynak) ile çalıştırma:
 ```bash
 python smart_tracking.py --tracker KCF
 ```
 
-- Video dosyası ile çalıştırma:
+## 🎮 Kullanım Kılavuzu
+
+### Manuel Seçim Modu
+
+1. Program başladığında ilk kare durur
+2. Fareyle takip etmek istediğiniz nesneyi çerçeveleyin
+3. **SPACE** veya **ENTER** ile onaylayın
+4. Takip otomatik başlar
+
+### Otomatik Algılama Modu
+
+Otomatik mod ile başlatın: 
 ```bash
-python smart_tracking.py --tracker CSRT --video path/to/video.mp4 --output results/out.mp4
+python smart_tracking.py --auto-detect
 ```
 
-- Yardım:
-```bash
-python smart_tracking.py --help
+Sistem en belirgin nesneyi otomatik seçer ve takibe başlar.
+
+### Klavye Kısayolları
+
+| Tuş | İşlev |
+|-----|-------|
+| **SPACE** | Seçimi onayla / Duraklat |
+| **R** | ROI'yi yeniden seç |
+| **S** | Ekran görüntüsü kaydet |
+| **V** | Video kaydını başlat/durdur |
+| **Q / ESC** | Çıkış |
+| **1-5** | Algoritma değiştir (çalışırken) |
+
+## 🎯 Takip Algoritmaları
+
+### KCF (Varsayılan) - ⭐ Önerilen
+```python
+tracker = cv2.TrackerKCF_create()
+```
+- **Hız**: Çok hızlı
+- **Doğruluk**:  Yüksek
+- **Kullanım**: Genel amaçlı, çoğu senaryo için ideal
+
+### MIL
+```python
+tracker = cv2.TrackerMIL_create()
+```
+- **Hız**: Orta
+- **Doğruluk**: İyi
+- **Kullanım**: Kısmi oklüzyon (nesne gizlenme) durumları
+
+### BOOSTING
+```python
+tracker = cv2.TrackerBOOSTING_create()
+```
+- **Hız**: Yavaş
+- **Doğruluk**: Çok yüksek
+- **Kullanım**: Doğruluğun kritik olduğu yerler
+
+### TLD
+```python
+tracker = cv2.TrackerTLD_create()
+```
+- **Hız**: Orta
+- **Doğruluk**: Yüksek
+- **Kullanım**:  Nesne kaybolup tekrar görünüyor
+
+### MEDIANFLOW
+```python
+tracker = cv2.TrackerMedianFlow_create()
+```
+- **Hız**: Hızlı
+- **Doğruluk**: Orta
+- **Kullanım**: Yavaş ve tahmin edilebilir hareketler
+
+## 📊 Performans ve Kayıt
+
+### Video Kaydetme
+
+Program çalışırken **V** tuşuna basın.  Takip edilen nesne ile birlikte video kaydedilir: 
+
+```python
+# Kayıt otomatik olarak output/ klasörüne kaydedilir
+output/tracked_video_20260115_143022. avi
 ```
 
-## Kullanım ve Argümanlar
-(Aşağıdaki argümanlar örnektir; gerçek parametre isimleri script içindeki argparser'a göre değişebilir. Lütfen `--help` ile doğrulayın.)
+### Performans Logları
 
-- `--tracker`  : Kullanılacak tracker adı. Örnek: KCF, MIL, BOOSTING, TLD, MEDIANFLOW, CSRT, MOSSE
-- `--video`    : (Opsiyonel) İşlenecek video dosyasının yolu; verilmezse webcam kullanılır
-- `--output`   : (Opsiyonel) Takip sonucu videosunun kaydedileceği dosya yolu
-- `--source`   : (Opsiyonel) Kamera index veya RTSP/URL kaynağı
-- `--show-fps` : Ekranda FPS bilgisi gösterilsin mi? (True/False)
-- `--width` `--height` : (Opsiyonel) Girdi çözünürlüğünü yeniden boyutlandırma
-- `--display`  : (Opsiyonel) Çıktıyı ekranda göster/ gizle
-- `--save-json`: (Opsiyonel) Takip bounding box zaman serisini JSON olarak kaydet
+Her oturum otomatik olarak kaydedilir: 
 
-Çalışırken yaygın klavye kontrolleri (genellikle):
-- Fare ile ROI seçimi: İlk karede `space` veya `enter` ile onay (kullandığınız uygulamaya göre değişebilir)
-- `q` veya `Esc` : Çıkış
-- `p` : Duraklat / devam
-- `r` : ROI'yi yeniden seç / tracker'ı yeniden başlat
+```
+logs/tracking_session_20260115_143022.txt
+```
 
-(tam davranış için script içindeki yardım metnini kontrol edin)
+Log içeriği:
+- Başlangıç zamanı
+- Kullanılan algoritma
+- Ortalama FPS
+- Toplam işlenen frame sayısı
+- Başarısız frame sayısı
+- Takip başarı oranı (%)
 
-## Nasıl Çalışır?
-1. Girdi (webcam veya video) açılır ve ilk kare alınır.
-2. Kullanıcı mouse ile hedef bölgeyi seçer (cv2.selectROI veya özelleştirilmiş GUI).
-3. Seçilen ROI, tercih edilen tracker ile başlatılır.
-4. Her yeni karede tracker güncellenir, bounding box çizilir ve takip durumu gösterilir.
-5. İsteğe bağlı olarak çıktı video dosyasına yazılır ve/veya takip metrikleri kaydedilir.
-6. Takip başarısız olursa (tracker drift, görünürlük kaybı vb.) ekrana uyarı verilir; kullanıcı yeniden ROI seçebilir veya farklı tracker deneyebilir.
+### İstatistik Görüntüleme
 
-## Performans İpuçları
-- Tracker seçimi video içeriğine göre değişir:
-  - KCF: Genel amaçlı ve hızlı
-  - CSRT: Daha yüksek doğruluk, fakat daha yavaş
-  - MOSSE: Çok hızlı, fakat düşük doğruluk
-  - MEDIANFLOW: Pürüzsüz hareketlerde iyi, ani hareketlerde başarısız olabilir
-- Daha yüksek FPS için:
-  - Girdi çözünürlüğünü küçültün (ör. 640x480)
-  - Daha hafif tracker (MOSSE, KCF) kullanın
-  - Görüntü ön-işleme (ROI kırpma) ile işlem hacmini azaltın
-- GPU hızlandırma: OpenCV tracker'ların çoğu CPU tabanlıdır; daha büyük ölçekli gerçek zamanlı uygulamalarda özel GPU tabanlı modeller düşünün (örn. DeepSort + YOLO).
+```bash
+python view_stats.py
+```
 
-## Hata Ayıklama & Yaygın Sorunlar
-- Kamera açılamıyor:
-  - Başka bir uygulama kamerayı kullanıyor olabilir.
-  - Farklı kamera index deneyin (0, 1, 2...).
-- OpenCV import hatası:
-  - `pip install opencv-contrib-python` ile tekrar kurun.
-- Belirli tracker çalışmıyor:
-  - Bazı tracker'lar yalnızca contrib paketinde mevcut olabilir (CSRT).
-  - OpenCV sürümünüzü kontrol edin.
-- Takip sık sık kaybediliyor:
-  - ROI çok küçük veya hedef hızla hareket ediyor olabilir.
-  - Arka planda benzer görüntü desenleri varsa tracker karıştırabilir.
-  - Daha uygun bir tracker veya tekrar tanımlama (re-detection) mekanizması ekleyin.
+Tüm takip oturumlarının grafiklerini gösterir. 
 
-## Kod Yapısı ve Mimari
-(Depodaki gerçek dosya isimleri değişebileceği için buradaki yapı önerisel ve örnektir.)
+## 🎨 Özelleştirme
 
-- smart_tracking.py — Ana çalıştırma scripti, CLI argümanları, giriş/çıkış yönetimi
-- trackers/
-  - factory.py — Desteklenen tracker'ları oluşturur
-  - kcf.py, csrt.py, mosse.py — Tracker sarmalayıcıları (opsiyonel)
-- utils/
-  - video.py — Video okuma/yazma yardımcıları
-  - viz.py — Görselleştirme (bounding box, FPS)
-- requirements.txt — Proje bağımlılıkları
-- examples/ — Örnek kullanım ve demo videoları
+### Renk Değiştirme
 
-Bu modüler yapı, yeni tracker, ön-işleme adımı veya kayıt formatı eklemeyi kolaylaştırır.
+```python
+# config.py dosyasında
+BBOX_COLOR = (0, 255, 0)  # Yeşil
+TEXT_COLOR = (255, 255, 255)  # Beyaz
+```
+
+### FPS Limiti
+
+```python
+# Sistem performansını korumak için
+MAX_FPS = 30
+```
+
+### Kayıt Ayarları
+
+```python
+# Video codec seçimi
+FOURCC = cv2.VideoWriter_fourcc(*'XVID')
+```
+
+## 💡 Kullanım Senaryoları
+
+### Güvenlik ve Gözetim
+- 🏢 Şüpheli hareketlerin takibi
+- 🚗 Otopark araç izleme
+- 👤 İnsan akışı analizi
+
+### Spor Analizi
+- ⚽ Top takibi
+- 🏃 Sporcu performans analizi
+- 🎾 Oyun istatistikleri
+
+### Otomasyon ve Robotik
+- 🤖 Hedef takip sistemleri
+- 🚁 Drone navigasyonu
+- 🏭 Üretim hattı kalite kontrol
+
+### Araştırma ve Eğitim
+- 📚 Bilgisayar görüsü laboratuvarları
+- 🎓 Akademik projeler
+- 🔬 Algoritma karşılaştırma çalışmaları
+
+## 🛠️ Gelişmiş Kullanım
+
+### Çoklu Nesne Takibi (Yakında)
+
+```python
+# Birden fazla nesne için
+python smart_tracking.py --multi-object --max-objects 5
+```
+
+### ROI Önceden Tanımlama
+
+```python
+# Belirli bir bölgeyi takip et
+python smart_tracking.py --roi 100,100,200,200
+```
+
+### Batch İşleme
+
+```python
+# Klasördeki tüm videoları işle
+python batch_tracking.py --input videos/ --output results/
+```
+
+## 🐛 Sorun Giderme
+
+**"Tracker oluşturulamadı" hatası?**  
+→ `opencv-contrib-python` kurulu olduğundan emin olun.
+
+**Takip çok yavaş?**  
+→ KCF veya MEDIANFLOW algoritmasını deneyin.  
+→ Video çözünürlüğünü düşürün:  `--scale 0.5`
+
+**Nesne sık kayboluyor?**  
+→ TLD algoritmasını kullanın.  
+→ Aydınlatma koşullarını iyileştirin.
+
+**Video kaydedilmiyor?**  
+→ `output/` klasörünün var olduğundan emin olun.  
+→ Disk alanınızı kontrol edin. 
+
+## 📈 Performans İpuçları
+
+1. **Doğru algoritma seçin**:  Senaryonuza uygun olanı kullanın
+2. **Çözünürlüğü ayarlayın**: Düşük çözünürlük = daha hızlı
+3. **ROI boyutunu optimize edin**: Çok büyük veya küçük seçmeyin
+4. **İyi aydınlatma**:  Net görüntü = iyi takip
+5. **Karmaşık arka plandan kaçının**: Sade arka plan daha iyi
+
+## 🤝 Katkıda Bulunun
+
+Bu proje açık kaynaklıdır ve katkılarınızı bekliyoruz! 
+
+- ⭐ Beğendiyseniz yıldız verin
+- 🐛 Hata raporu:  [Issue açın](https://github.com/faikaktss/Smart_Object_Tracking/issues)
+- 💡 Yeni özellik önerisi: Discussion başlatın
+- 🔧 Kod katkısı: Pull request gönderin
+
+## 📚 Dokümantasyon
+
+Detaylı dokümantasyon için: 
+- [Wiki sayfası](https://github.com/faikaktss/Smart_Object_Tracking/wiki)
+- [API Referansı](https://github.com/faikaktss/Smart_Object_Tracking/wiki/API)
+- [Örnek projeler](https://github.com/faikaktss/Smart_Object_Tracking/tree/main/examples)
+
+## 📄 Lisans
+
+Bu proje açık kaynak kodludur. Eğitim, araştırma ve ticari olmayan kullanım için özgürce kullanabilirsiniz.
+
+## 🙏 Teşekkürler
+
 
